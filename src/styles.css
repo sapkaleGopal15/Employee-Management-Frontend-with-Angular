@@ -1,1 +1,210 @@
 /* You can add global styles to this file, and also import other style files */
+
+:root {
+    --primary-color: #2563eb;
+    --primary-hover: #1d4ed8;
+
+    --sidebar-bg: #0f172a;
+    --sidebar-text: #cbd5e1;
+
+    --body-bg: #f1f5f9;
+    --card-bg: #ffffff;
+
+    --text-primary: #0f172a;
+    --text-secondary: #64748b;
+
+    --border-color: #e2e8f0;
+
+    --success-color: #16a34a;
+    --danger-color: #dc2626;
+    --warning-color: #d97706;
+
+    --border-radius: 12px;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html,
+body {
+    margin: 0;
+    padding: 0;
+    min-height: 100%;
+}
+
+body {
+    font-family: "Segoe UI", Arial, sans-serif;
+    background-color: var(--body-bg);
+    color: var(--text-primary);
+}
+
+a {
+    text-decoration: none;
+}
+
+button,
+input,
+select,
+textarea {
+    font-family: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+.card {
+    border: 1px solid var(--border-color);
+    border-radius: var(--border-radius);
+}
+
+.btn-primary {
+    background-color: var(--primary-color);
+    border-color: var(--primary-color);
+}
+
+.btn-primary:hover {
+    background-color: var(--primary-hover);
+    border-color: var(--primary-hover);
+}
+
+.form-control,
+.form-select {
+    border-radius: 8px;
+}
+
+.form-control:focus,
+.form-select:focus {
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+}
+
+.table {
+    vertical-align: middle;
+}
+
+
+/* Global Reset */
+
+* {
+    box-sizing: border-box;
+}
+
+html,
+body {
+    margin: 0;
+    padding: 0;
+
+    min-height: 100%;
+}
+
+body {
+    font-family:
+        "Segoe UI",
+        system-ui,
+        -apple-system,
+        BlinkMacSystemFont,
+        sans-serif;
+
+    background: #f1f5f9;
+    color: #0f172a;
+
+    font-size: 14px;
+
+    -webkit-font-smoothing: antialiased;
+}
+
+
+/* Global Theme */
+
+:root {
+    --ems-primary: #2563eb;
+    --ems-primary-dark: #1d4ed8;
+    --ems-sidebar: #0f172a;
+    --ems-background: #f1f5f9;
+    --ems-border: #e2e8f0;
+    --ems-text: #0f172a;
+    --ems-muted: #64748b;
+    --ems-success: #16a34a;
+    --ems-danger: #dc2626;
+}
+
+
+/* Buttons */
+
+.btn {
+    font-weight: 500;
+}
+
+.btn-primary {
+    --bs-btn-bg: #2563eb;
+    --bs-btn-border-color: #2563eb;
+
+    --bs-btn-hover-bg: #1d4ed8;
+    --bs-btn-hover-border-color: #1d4ed8;
+
+    --bs-btn-active-bg: #1e40af;
+    --bs-btn-active-border-color: #1e40af;
+}
+
+
+/* Accessible Focus */
+
+button:focus-visible,
+a:focus-visible {
+    outline: 2px solid #2563eb;
+    outline-offset: 3px;
+}
+
+
+/* Form Controls */
+
+.form-control,
+.form-select {
+    border-color: #e2e8f0;
+}
+
+.form-control:focus,
+.form-select:focus {
+    border-color: #93c5fd;
+
+    box-shadow: 0 0 0 3px
+        rgba(37, 99, 235, 0.10);
+}
+
+
+/* Tables */
+
+.table-responsive {
+    overflow-x: auto;
+}
+
+
+/* Scrollbar */
+
+::-webkit-scrollbar {
+    width: 7px;
+    height: 7px;
+}
+
+::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #cbd5e1;
+    border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #94a3b8;
+}
+
+
+/* Text Selection */
+
+::selection {
+    background: #dbeafe;
+    color: #1e40af;
+}

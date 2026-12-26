@@ -1,0 +1,103 @@
+<div
+    class="modal fade"
+    id="logoutModal"
+    tabindex="-1"
+    aria-labelledby="logoutModalLabel"
+    aria-hidden="true">
+
+    <div class="modal-dialog modal-dialog-centered">
+
+        <div class="modal-content logout-modal-content">
+
+            <div class="modal-header border-0 pb-0">
+
+                <button
+                    type="button"
+                    class="btn-close ms-auto"
+                    data-bs-dismiss="modal"
+                    aria-label="Close">
+
+                </button>
+
+            </div>
+
+
+            <div class="modal-body text-center px-4 pb-4">
+
+                <div class="logout-icon">
+
+                    <i class="bi bi-box-arrow-right"></i>
+
+                </div>
+
+
+                <h4
+                    class="fw-bold mt-4 mb-3"
+                    id="logoutModalLabel">
+
+                    Confirm Logout
+
+                </h4>
+
+
+                <p class="text-secondary mb-2">
+
+                    Are you sure you want to logout
+                    from your administrator account?
+
+                </p>
+
+
+                <small class="text-secondary">
+
+                    Your employee records and saved data
+                    will not be deleted.
+
+                </small>
+
+            </div>
+
+
+            <div class="modal-footer border-0 px-4 pb-4 pt-0">
+
+                <div class="row g-2 w-100">
+
+                    <div class="col-6">
+
+                        <button
+                            type="button"
+                            class="btn btn-light cancel-button w-100"
+                            data-bs-dismiss="modal">
+
+                            Cancel
+
+                        </button>
+
+                    </div>
+
+
+                    <div class="col-6">
+
+                        <button
+                            type="button"
+                            class="btn btn-danger confirm-button w-100"
+                            data-bs-dismiss="modal"
+                            (click)="confirmLogout()">
+
+                            <i class="bi bi-box-arrow-right me-2"></i>
+
+                            Logout
+
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>

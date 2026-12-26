@@ -1,0 +1,44 @@
+<header class="top-navbar">
+  <div class="navbar-left">
+    <button type="button" class="menu-toggle" aria-label="Toggle sidebar" (click)="onToggleSidebar()"><i class="bi bi-list"></i></button>
+    <div class="navbar-divider d-none d-sm-block"></div>
+    <div class="navbar-title">
+      <h5>{{ pageTitle }}</h5>
+      @if (currentUser$ | async; as user) {
+        <small class="d-none d-md-block text-truncate" [title]="user.organizationName">{{ user.organizationName }} · {{ user.organizationId }}</small>
+      }
+    </div>
+  </div>
+
+  <div class="navbar-right">
+    <div class="admin-label d-none d-xl-flex"><i class="bi bi-shield-check"></i><span>Administrator Portal</span></div>
+    <div class="navbar-divider d-none d-xl-block"></div>
+    @if (currentUser$ | async; as user) {
+      <div class="dropdown">
+        <button type="button" class="profile-button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Administrator menu">
+          <div class="profile-avatar">{{ getInitials(user.name) }}</div>
+          <div class="profile-info d-none d-sm-block" style="max-width:150px">
+            <h6 class="text-truncate">{{ user.name }}</h6>
+            <small>{{ user.role }}</small>
+          </div>
+          <i class="bi bi-chevron-down dropdown-arrow"></i>
+        </button>
+        <ul class="dropdown-menu dropdown-menu-end profile-dropdown">
+          <li class="dropdown-user">
+            <div class="profile-avatar large-avatar">{{ getInitials(user.name) }}</div>
+            <div class="overflow-hidden"><h6 class="mb-1 text-break">{{ user.name }}</h6><small class="text-secondary text-break">{{ user.email }}</small></div>
+          </li>
+          <li><hr class="dropdown-divider"></li>
+          <li class="px-3 py-2">
+            <small class="text-secondary">Current organization</small>
+            <div class="fw-semibold text-break">{{ user.organizationName }}</div>
+            <small class="text-primary">{{ user.organizationId }}</small>
+          </li>
+          <li><div class="dropdown-role"><i class="bi bi-shield-check"></i><span>Role: {{ user.role }}</span></div></li>
+          <li><hr class="dropdown-divider"></li>
+          <li><button type="button" class="dropdown-item logout-item" (click)="onLogout()"><i class="bi bi-box-arrow-right"></i>Logout</button></li>
+        </ul>
+      </div>
+    }
+  </div>
+</header>

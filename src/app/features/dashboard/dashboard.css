@@ -1,0 +1,14 @@
+:host{display:block;min-width:0}
+.card{border:1px solid #e2e8f0;border-radius:14px}
+.welcome-banner{background:linear-gradient(120deg,#172554,#2563eb);border-radius:16px;color:#fff}
+.welcome-banner p{color:#dbeafe}
+.metric-icon{display:grid;place-items:center;width:45px;height:45px;border-radius:12px;font-size:21px;margin-bottom:12px}
+.blue{background:#dbeafe;color:#1d4ed8}.green{background:#dcfce7;color:#15803d}.gray{background:#e2e8f0;color:#475569}
+.violet{background:#ede9fe;color:#6d28d9}.amber{background:#fef3c7;color:#b45309}
+.chart-track{height:14px;background:#e2e8f0;border-radius:7px;overflow:hidden}
+.chart-bar{height:100%;background:#2563eb;border-radius:7px;transition:width .2s}
+.status-chart{height:35px;display:flex;overflow:hidden;border-radius:9px;background:#e2e8f0}
+.status-dot{display:inline-block;width:10px;height:10px;border-radius:50%}
+.table th,.table td{padding:14px 16px;font-size:13px;white-space:nowrap}
+.table th{color:#475569}
+@media(prefers-reduced-motion:reduce){.chart-bar{transition:none}}

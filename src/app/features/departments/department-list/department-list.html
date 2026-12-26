@@ -1,0 +1,60 @@
+<div class="d-flex flex-wrap align-items-center justify-content-between gap-3 mb-4">
+  <div><h1 class="h3 fw-bold mb-1">Departments</h1><p class="text-secondary mb-0">Organize teams and manage department assignments.</p></div>
+  <button class="btn btn-primary" type="button" (click)="openForm()"><i class="bi bi-plus-lg me-2"></i>Add Department</button>
+</div>
+<app-feedback></app-feedback>
+@if (showForm()) {
+  <section class="card p-3 p-md-4 mb-4">
+    <h2 class="h5 fw-bold mb-3">{{ editId() === null ? 'Add Department' : 'Edit Department' }}</h2>
+    <form [formGroup]="form" (ngSubmit)="save()" novalidate>
+      <div class="row g-3">
+        <div class="col-md-8"><label for="name" class="form-label">Department name *</label>
+          <input id="name" class="form-control" formControlName="name" [class.is-invalid]="!!fieldError(form.controls.name, 'Department name')">
+          <div class="text-danger small mt-1">{{ fieldError(form.controls.name, 'Department name') }}</div></div>
+        <div class="col-md-4 d-flex align-items-end"><div class="form-check form-switch mb-2">
+          <input id="active" type="checkbox" class="form-check-input" formControlName="isActive">
+          <label for="active" class="form-check-label">Active department</label></div></div>
+        <div class="col-12"><label for="description" class="form-label">Description</label>
+          <textarea id="description" class="form-control" rows="3" maxlength="300" formControlName="description"></textarea>
+          <div class="text-danger small mt-1">{{ fieldError(form.controls.description, 'Description') }}</div></div>
+      </div>
+      <div class="d-flex justify-content-end gap-2 mt-3">
+        <button type="button" class="btn btn-outline-secondary" (click)="cancelForm()">Cancel</button>
+        <button type="submit" class="btn btn-primary">Save Department</button>
+      </div>
+    </form>
+  </section>
+}
+<section class="card shadow-sm">
+  <div class="card-body border-bottom">
+    <div class="row g-3 align-items-end">
+      <div class="col-md-7"><label for="search" class="form-label">Search departments</label>
+        <div class="input-group"><span class="input-group-text bg-white"><i class="bi bi-search"></i></span>
+          <input id="search" class="form-control" placeholder="Name or description" [ngModel]="search()" (ngModelChange)="search.set($event)"></div></div>
+      <div class="col-md-3"><label for="filter-status" class="form-label">Status</label>
+        <select id="filter-status" class="form-select" [ngModel]="filterStatus()" (ngModelChange)="filterStatus.set($event)">
+          <option value="all">All statuses</option><option value="active">Active</option><option value="inactive">Inactive</option></select></div>
+      <div class="col-md-2"><button class="btn btn-outline-secondary w-100" (click)="search.set(''); filterStatus.set('all')" type="button">Reset</button></div>
+    </div>
+  </div>
+  <div class="table-responsive">
+    <table class="table table-hover align-middle mb-0">
+      <thead class="table-light"><tr><th scope="col">Department</th><th scope="col">Description</th>
+        <th scope="col">Employees</th><th scope="col">Current</th><th scope="col">Designations</th><th scope="col">Status</th><th scope="col">Actions</th></tr></thead>
+      <tbody>
+        @for (d of rows(); track d.id) {
+          <tr><td><div class="d-flex gap-2 align-items-center"><span class="dept-icon"><i class="bi bi-building"></i></span>
+            <div class="fw-semibold">{{ d.name }}<div class="text-secondary small fw-normal">ID: {{ d.id }}</div></div></div></td>
+            <td class="description">{{ d.description || '—' }}</td><td>{{ d.total }}</td><td>{{ d.current }}</td><td>{{ d.designationCount }}</td>
+            <td><span class="badge rounded-pill" [class.text-bg-success]="d.isActive" [class.text-bg-secondary]="!d.isActive">{{ d.isActive ? 'Active' : 'Inactive' }}</span></td>
+            <td><div class="d-flex gap-2">
+              <button type="button" class="btn btn-sm btn-outline-primary" title="Edit department" aria-label="Edit department" (click)="openForm(d)"><i class="bi bi-pencil"></i></button>
+              <button type="button" class="btn btn-sm btn-outline-danger" title="Delete department" aria-label="Delete department" (click)="deleteDepartment(d)"><i class="bi bi-trash"></i></button>
+            </div></td></tr>
+        } @empty { <tr><td colspan="7" class="text-center text-secondary py-5">No departments found.</td></tr> }
+      </tbody>
+    </table>
+  </div>
+  <div class="card-body border-top small text-secondary">{{ rows().length }} of {{ departments().length }} departments · Current includes Active and On Leave employees.</div>
+</section>
+<app-confirm-dialog></app-confirm-dialog>

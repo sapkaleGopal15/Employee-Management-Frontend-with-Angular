@@ -1,0 +1,8 @@
+:host{display:block}
+.register-wrapper{max-width:900px}
+.card{border:1px solid #e2e8f0;border-radius:16px;box-shadow:0 5px 25px #0f172a06}
+.form-label{font-weight:600;color:#334155;font-size:13px}
+.form-control,.form-select{min-height:44px}
+.register-success{max-width:530px}
+.success-icon{display:grid;place-items:center;background:#dcfce7;color:#15803d;width:70px;height:70px;border-radius:50%;font-size:32px}
+.id-box{border:1px dashed #93c5fd;border-radius:12px;background:#eff6ff}

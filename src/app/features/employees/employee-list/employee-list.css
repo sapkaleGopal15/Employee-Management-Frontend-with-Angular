@@ -1,0 +1,7 @@
+:host { display: block; min-width: 0; }
+.card { border-color: #e2e8f0; border-radius: 14px; }
+.table th { color: #475569; font-size: 12px; font-weight: 600; white-space: nowrap; }
+.table th, .table td { padding: 14px 16px; }
+.table td { white-space: nowrap; font-size: 13px; }
+.table-responsive { max-width: 100%; overflow-x: auto; }
+.form-label { font-size: 13px; font-weight: 600; }

@@ -1,0 +1,78 @@
+.setup-card {
+    width: 100%;
+    max-width: 750px;
+}
+
+.app-icon {
+    width: 90px;
+    height: 90px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background-color: #dbeafe;
+    color: var(--primary-color);
+
+    border-radius: 24px;
+
+    font-size: 42px;
+}
+
+
+
+.card {
+    overflow: hidden;
+}
+
+.card-header {
+    border-bottom: 1px solid var(--border-color);
+}
+
+.table th {
+    font-size: 14px;
+    font-weight: 600;
+    white-space: nowrap;
+    padding: 14px;
+}
+
+.table td {
+    font-size: 14px;
+    padding: 14px;
+    white-space: nowrap;
+}
+
+.table-responsive {
+    overflow-x: auto;
+}
+
+.badge {
+    padding: 7px 10px;
+    font-weight: 500;
+}
+
+h2 {
+    font-weight: 700;
+}
+
+.btn-sm {
+    min-width: 32px;
+}
+
+@media (max-width: 576px) {
+
+    h1 {
+        font-size: 24px;
+    }
+
+    .table td,
+    .table th {
+        padding: 10px;
+    }
+
+}
+
+:host {
+    display: block;
+    min-height: 100vh;
+}

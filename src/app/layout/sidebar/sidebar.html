@@ -1,0 +1,135 @@
+<aside
+    class="sidebar"
+    [class.collapsed]="collapsed"
+    [class.mobile-open]="mobileOpen">
+
+    <!-- Brand -->
+
+    <div class="sidebar-brand">
+
+        <a
+            routerLink="/dashboard"
+            class="brand-link"
+            (click)="onMenuClick()">
+
+            <div class="brand-icon">
+
+                <i class="bi bi-buildings-fill"></i>
+
+            </div>
+
+            <div class="brand-text">
+
+                <h4>EMS</h4>
+
+                <small>Admin Portal</small>
+
+            </div>
+
+        </a>
+
+
+        <!-- Mobile Close Button -->
+
+        <button
+            type="button"
+            class="mobile-close d-lg-none"
+            aria-label="Close sidebar"
+            (click)="onMenuClick()">
+
+            <i class="bi bi-x-lg"></i>
+
+        </button>
+
+    </div>
+
+
+    <!-- Navigation -->
+
+    <nav class="sidebar-navigation"
+         aria-label="Main navigation">
+
+        <div class="menu-heading">
+
+            WORKSPACE
+
+        </div>
+
+
+        @for (item of menuItems; track item.route) {
+
+            <a
+                class="sidebar-link"
+                [routerLink]="item.route"
+                routerLinkActive="active"
+                [routerLinkActiveOptions]="{
+                    exact: item.route === '/dashboard'
+                }"
+                ariaCurrentWhenActive="page"
+                [attr.title]="item.label"
+                [attr.aria-label]="item.label"
+                (click)="onMenuClick()">
+
+                <i
+                    class="bi menu-icon"
+                    [class]="item.icon">
+
+                </i>
+
+                <span class="menu-text">
+
+                    {{ item.label }}
+
+                </span>
+
+            </a>
+
+        }
+
+    </nav>
+
+
+    <!-- Sidebar Bottom -->
+
+    <div class="sidebar-bottom">
+
+        <div class="menu-heading">
+
+            ACCOUNT
+
+        </div>
+
+
+        <button
+            type="button"
+            class="sidebar-link logout-link"
+            title="Logout"
+            aria-label="Logout"
+            (click)="onLogout()">
+
+            <i class="bi bi-box-arrow-right menu-icon"></i>
+
+            <span class="menu-text">
+
+                Logout
+
+            </span>
+
+        </button>
+
+
+        <div class="sidebar-version">
+
+            <span class="version-dot"></span>
+
+            <span class="menu-text">
+
+                EMS Version 1.0
+
+            </span>
+
+        </div>
+
+    </div>
+
+</aside>

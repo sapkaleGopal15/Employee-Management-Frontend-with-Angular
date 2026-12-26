@@ -1,0 +1,13 @@
+:host{display:block}
+.hero{background:linear-gradient(125deg,#0f172a,#172554 65%,#1e40af);color:#fff;padding:44px 0}
+.eyebrow{color:#bfdbfe;font-weight:600;font-size:13px;letter-spacing:.06em;text-transform:uppercase}
+.hero h1{font-size:clamp(2.3rem,5vw,4.2rem);font-weight:750;line-height:1.08;letter-spacing:-.035em;max-width:650px}
+.hero-description{max-width:540px;color:#dbeafe;font-size:17px;line-height:1.7;margin-top:22px}
+.workspace-preview{background:#f8fafc;color:#0f172a;border-radius:22px;padding:24px;box-shadow:0 22px 60px #02061755}
+.preview-icon{display:grid;place-items:center;background:#dbeafe;color:#1e40af;border-radius:12px;width:42px;height:42px;font-size:20px}
+.workspace-card{background:#fff;border:1px solid #e2e8f0;border-radius:12px;padding:16px}
+.workspace-card .row strong{display:block;font-size:23px;color:#1d4ed8}
+.workspace-card .row small{font-size:11px;color:#64748b;overflow-wrap:anywhere}
+.feature-card,.how-card{border:1px solid #e2e8f0;border-radius:16px;background:#fff}
+.feature-icon{width:48px;height:48px;display:grid;place-items:center;background:#eff6ff;color:#2563eb;border-radius:12px;font-size:24px}
+@media(max-width:575.98px){.hero{padding:12px 0}.hero-description{font-size:15px}.hero .btn{font-size:14px}.workspace-preview{padding:16px}}

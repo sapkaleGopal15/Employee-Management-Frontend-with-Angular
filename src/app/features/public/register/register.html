@@ -1,0 +1,110 @@
+<div class="container py-4 py-lg-5">
+  @if (createdOrganization(); as organization) {
+    <section class="card register-success text-center p-4 p-md-5 mx-auto">
+      <span class="success-icon mx-auto mb-3"><i class="bi bi-check-lg"></i></span>
+      <h1 class="h3 fw-bold mb-3">Organization registered</h1>
+      <p class="text-secondary">{{ organization.name }} is ready. Keep your generated organization ID and your demo password for your next login.</p>
+      <div class="id-box p-4 mb-4">
+        <span class="text-secondary">Organization ID</span>
+        <div class="display-6 fw-bold text-primary">{{ organization.id }}</div>
+      </div>
+      <a routerLink="/login" [queryParams]="{organizationId:organization.id}" class="btn btn-primary btn-lg">Continue to Login <i class="bi bi-arrow-right ms-2"></i></a>
+    </section>
+  } @else {
+    <div class="register-wrapper mx-auto">
+      <div class="mb-4"><h1 class="h3 fw-bold mb-2">Register Organization</h1><p class="text-secondary mb-0">Create a separate workspace for your organization.</p></div>
+      <form [formGroup]="form" (ngSubmit)="register()" novalidate>
+        <section class="card p-3 p-md-4 mb-4">
+          <h2 class="h5 fw-bold mb-4"><i class="bi bi-building me-2 text-primary"></i>Organization information</h2>
+          <div class="row g-3">
+            <div class="col-md-6">
+              <label for="name" class="form-label">Organization name *</label>
+              <input id="name" class="form-control" formControlName="name" [class.is-invalid]="!!fieldError(f.name, 'Organization name')" placeholder="Organization name">
+              <div class="small text-danger mt-1">{{ fieldError(f.name, 'Organization name') }}</div>
+            </div>
+            <div class="col-md-6">
+              <label for="email" class="form-label">Organization email *</label>
+              <input id="email" type="email" class="form-control" formControlName="email" [class.is-invalid]="!!fieldError(f.email, 'Email')" placeholder="company@example.com">
+              <div class="small text-danger mt-1">{{ fieldError(f.email, 'Email') }}</div>
+            </div>
+            <div class="col-md-6">
+              <label for="phone" class="form-label">Phone number *</label>
+              <input id="phone" type="tel" inputmode="numeric" maxlength="10" class="form-control" formControlName="phone" [class.is-invalid]="!!fieldError(f.phone, 'Phone number')">
+              <div class="small text-danger mt-1">{{ fieldError(f.phone, 'Phone number') }}</div>
+            </div>
+            <div class="col-md-6">
+              <label for="industry" class="form-label">Industry *</label>
+              <select id="industry" class="form-select" formControlName="industry" [class.is-invalid]="!!fieldError(f.industry, 'Industry')">
+                <option value="">Select industry</option>
+                @for (industry of industries; track industry) { <option [value]="industry">{{ industry }}</option> }
+              </select>
+              <div class="small text-danger mt-1">{{ fieldError(f.industry, 'Industry') }}</div>
+            </div>
+            <div class="col-md-6">
+              <label for="size" class="form-label">Organization size *</label>
+              <select id="size" class="form-select" formControlName="size" [class.is-invalid]="!!fieldError(f.size, 'Organization size')">
+                <option value="">Select employees</option>
+                @for (size of sizes; track size) { <option [value]="size">{{ size }}</option> }
+              </select>
+              <div class="small text-danger mt-1">{{ fieldError(f.size, 'Organization size') }}</div>
+            </div>
+            <div class="col-12">
+              <label for="address" class="form-label">Address</label>
+              <textarea id="address" rows="3" maxlength="300" class="form-control" formControlName="address"></textarea>
+              <div class="small text-danger mt-1">{{ fieldError(f.address, 'Address') }}</div>
+            </div>
+          </div>
+        </section>
+        <section class="card p-3 p-md-4 mb-4">
+          <h2 class="h5 fw-bold mb-4"><i class="bi bi-person-lock me-2 text-primary"></i>Administrator account</h2>
+          <div class="row g-3">
+            <div class="col-md-6">
+              <label for="admin-name" class="form-label">Administrator name *</label>
+              <input id="admin-name" class="form-control" autocomplete="name" formControlName="administratorName" [class.is-invalid]="!!fieldError(f.administratorName, 'Administrator name')">
+              <div class="small text-danger mt-1">{{ fieldError(f.administratorName, 'Administrator name') }}</div>
+            </div>
+            <div class="col-md-6">
+              <label for="admin-email" class="form-label">Administrator email *</label>
+              <input id="admin-email" type="email" class="form-control" autocomplete="email" formControlName="administratorEmail" [class.is-invalid]="!!fieldError(f.administratorEmail, 'Administrator email')">
+              <div class="small text-danger mt-1">{{ fieldError(f.administratorEmail, 'Administrator email') }}</div>
+            </div>
+            <div class="col-md-6">
+              <label for="password" class="form-label">Password *</label>
+              <div class="input-group">
+                <input id="password" class="form-control" [type]="showPassword() ? 'text' : 'password'" autocomplete="new-password" formControlName="password"
+                  [class.is-invalid]="!!fieldError(f.password, 'Password')">
+                <button type="button" class="btn btn-outline-secondary" [attr.aria-label]="showPassword()?'Hide password':'Show password'" (click)="showPassword.set(!showPassword())">
+                  <i class="bi" [class.bi-eye]="!showPassword()" [class.bi-eye-slash]="showPassword()"></i>
+                </button>
+              </div>
+              <div class="small text-danger mt-1">{{ fieldError(f.password, 'Password') }}</div>
+              <small class="text-secondary">Use a unique demo password of at least 8 characters.</small>
+            </div>
+            <div class="col-md-6">
+              <label for="confirm-password" class="form-label">Confirm password *</label>
+              <div class="input-group">
+                <input id="confirm-password" class="form-control" [type]="showConfirmation() ? 'text' : 'password'" autocomplete="new-password" formControlName="confirmPassword"
+                  [class.is-invalid]="f.confirmPassword.touched && (f.confirmPassword.invalid || form.hasError('passwordMismatch'))">
+                <button type="button" class="btn btn-outline-secondary" [attr.aria-label]="showConfirmation()?'Hide confirmation':'Show confirmation'" (click)="showConfirmation.set(!showConfirmation())">
+                  <i class="bi" [class.bi-eye]="!showConfirmation()" [class.bi-eye-slash]="showConfirmation()"></i>
+                </button>
+              </div>
+              <div class="small text-danger mt-1">{{ fieldError(f.confirmPassword, 'Confirm password') }}</div>
+              @if (f.confirmPassword.touched && f.confirmPassword.value && form.hasError('passwordMismatch')) { <div class="small text-danger">Passwords do not match.</div> }
+            </div>
+          </div>
+        </section>
+        <div class="alert alert-info small"><i class="bi bi-info-circle me-2"></i>This is a frontend demo. Use fictional organization and administrator information, not real credentials or private employee data.</div>
+        @if (errorMessage()) { <div class="alert alert-danger" role="alert">{{ errorMessage() }}</div> }
+        @if (form.touched && form.invalid) { <p class="text-danger small">Please correct the highlighted fields.</p> }
+        <div class="d-flex flex-wrap justify-content-between align-items-center gap-3">
+          <span class="text-secondary">Already registered? <a routerLink="/login">Sign in</a></span>
+          <button class="btn btn-primary px-4" type="submit" [disabled]="saving()">
+            @if (saving()) { <span class="spinner-border spinner-border-sm me-2"></span> Registering... }
+            @else { <i class="bi bi-building-add me-2"></i>Register Organization }
+          </button>
+        </div>
+      </form>
+    </div>
+  }
+</div>

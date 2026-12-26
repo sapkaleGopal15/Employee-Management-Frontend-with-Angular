@@ -1,0 +1,92 @@
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
+  <div><h1 class="h3 fw-bold mb-1">{{ editingId() === null ? 'Add Employee' : 'Edit Employee' }}</h1>
+    <p class="text-secondary mb-0">Personal and employment information</p></div>
+  <a routerLink="/employees" class="btn btn-outline-secondary"><i class="bi bi-arrow-left me-2"></i>Back to Employees</a>
+</div>
+<app-feedback></app-feedback>
+@if (notFound()) {
+  <div class="card p-5 text-center"><h2 class="h5">Employee not found</h2><a routerLink="/employees">Return to directory</a></div>
+} @else {
+  <form [formGroup]="form" (ngSubmit)="save()" novalidate>
+    <div class="card p-3 p-md-4 mb-4">
+      <h2 class="h5 fw-bold mb-3">Profile photo</h2>
+      <div class="d-flex flex-wrap align-items-center gap-3">
+        <app-avatar [name]="f.firstName.value + ' ' + f.lastName.value" [image]="image()" [size]="84"></app-avatar>
+        <div>
+          <label class="btn btn-outline-primary" for="profile-photo"><i class="bi bi-upload me-2"></i>Choose photo</label>
+          <input class="visually-hidden" id="profile-photo" type="file" accept="image/jpeg,image/png,image/webp" (change)="selectPhoto($event)">
+          @if (image()) { <button type="button" class="btn btn-outline-danger ms-2" (click)="removePhoto()">Remove</button> }
+          <div class="form-text">Optional. JPEG, PNG or WebP, up to 150 KB.</div>
+          @if (readingPhoto()) { <small class="text-secondary">Reading photo...</small> }
+          @if (photoError()) { <div class="text-danger small" role="alert">{{ photoError() }}</div> }
+        </div>
+      </div>
+    </div>
+    <div class="card p-3 p-md-4 mb-4">
+      <h2 class="h5 fw-bold mb-3"><i class="bi bi-person me-2 text-primary"></i>Personal information</h2>
+      <div class="row g-3">
+        <div class="col-md-6"><label for="first" class="form-label">First name *</label>
+          <input id="first" class="form-control" formControlName="firstName" [class.is-invalid]="!!fieldError(f.firstName, 'First name')">
+          <div class="text-danger small mt-1">{{ fieldError(f.firstName, 'First name') }}</div></div>
+        <div class="col-md-6"><label for="last" class="form-label">Last name *</label>
+          <input id="last" class="form-control" formControlName="lastName" [class.is-invalid]="!!fieldError(f.lastName, 'Last name')">
+          <div class="text-danger small mt-1">{{ fieldError(f.lastName, 'Last name') }}</div></div>
+        <div class="col-md-6"><label for="email" class="form-label">Email address *</label>
+          <input id="email" type="email" class="form-control" formControlName="email" [class.is-invalid]="!!fieldError(f.email, 'Email')">
+          <div class="text-danger small mt-1">{{ fieldError(f.email, 'Email') }}</div></div>
+        <div class="col-md-6"><label for="phone" class="form-label">Phone number</label>
+          <input id="phone" type="tel" inputmode="numeric" class="form-control" formControlName="phone" maxlength="10" placeholder="10 digits"
+            [class.is-invalid]="!!fieldError(f.phone, 'Phone number')">
+          <div class="text-danger small mt-1">{{ f.phone.touched && f.phone.invalid ? 'Enter a 10-digit phone number.' : '' }}</div></div>
+        <div class="col-md-6"><label for="dob" class="form-label">Date of birth</label>
+          <input id="dob" type="date" class="form-control" formControlName="dateOfBirth" [max]="today" [class.is-invalid]="!!fieldError(f.dateOfBirth, 'Date of birth')">
+          <div class="text-danger small mt-1">{{ fieldError(f.dateOfBirth, 'Date of birth') }}</div></div>
+        <div class="col-md-6"><label for="gender" class="form-label">Gender</label>
+          <select id="gender" class="form-select" formControlName="gender"><option value="">Not specified</option>
+            <option>Male</option><option>Female</option><option>Non-binary</option><option>Other</option><option>Prefer not to say</option></select></div>
+        <div class="col-12"><label for="address" class="form-label">Address</label>
+          <textarea id="address" class="form-control" rows="3" formControlName="address" maxlength="300"></textarea>
+          <div class="text-danger small mt-1">{{ fieldError(f.address, 'Address') }}</div></div>
+      </div>
+    </div>
+    <div class="card p-3 p-md-4 mb-4">
+      <h2 class="h5 fw-bold mb-3"><i class="bi bi-briefcase me-2 text-primary"></i>Employment information</h2>
+      <div class="row g-3">
+        <div class="col-md-6"><label for="code" class="form-label">Employee ID *</label>
+          <input id="code" class="form-control" formControlName="employeeCode" [class.is-invalid]="!!fieldError(f.employeeCode, 'Employee ID')">
+          <div class="text-danger small mt-1">{{ fieldError(f.employeeCode, 'Employee ID') }}</div></div>
+        <div class="col-md-6"><label for="joining" class="form-label">Joining date *</label>
+          <input id="joining" type="date" class="form-control" formControlName="joiningDate" [max]="today" [class.is-invalid]="!!fieldError(f.joiningDate, 'Joining date')">
+          <div class="text-danger small mt-1">{{ fieldError(f.joiningDate, 'Joining date') }}</div></div>
+        <div class="col-md-6"><label for="department" class="form-label">Department *</label>
+          <select id="department" class="form-select" formControlName="departmentId" (change)="onDepartmentChange()" [class.is-invalid]="f.departmentId.touched && f.departmentId.invalid">
+            <option [ngValue]="0">Select department</option>
+            @for (d of availableDepartments(); track d.id) { <option [ngValue]="d.id">{{ d.name }}</option> }
+          </select>
+          @if (f.departmentId.touched && f.departmentId.invalid) { <div class="text-danger small mt-1">Select a department.</div> }</div>
+        <div class="col-md-6"><label for="designation" class="form-label">Designation *</label>
+          <select id="designation" class="form-select" formControlName="designationId" [class.is-invalid]="f.designationId.touched && f.designationId.invalid">
+            <option [ngValue]="0">Select designation</option>
+            @for (d of availableDesignations(); track d.id) { <option [ngValue]="d.id">{{ d.title }}</option> }
+          </select>
+          @if (f.designationId.touched && f.designationId.invalid) { <div class="text-danger small mt-1">Select a designation.</div> }
+          @if (selectedDepartment() && !availableDesignations().length) { <div class="form-text">No active designations in this department. Add one from Designations.</div> }</div>
+        <div class="col-md-6"><label for="type" class="form-label">Employment type *</label>
+          <select id="type" class="form-select" formControlName="employmentType">
+            @for (type of employmentTypes; track type) { <option [ngValue]="type">{{ type === 'FullTime' ? 'Full-time' : type === 'PartTime' ? 'Part-time' : type }}</option> }
+          </select></div>
+        <div class="col-md-6"><label for="status" class="form-label">Status *</label>
+          <select id="status" class="form-select" formControlName="status">
+            @for (status of statuses; track status) { <option [ngValue]="status">{{ status === 'OnLeave' ? 'On Leave' : status }}</option> }
+          </select></div>
+      </div>
+    </div>
+    @if (form.touched && form.invalid) { <p class="text-danger small" role="alert">Please correct the highlighted fields before saving.</p> }
+    <div class="d-flex flex-wrap justify-content-end gap-2">
+      <a routerLink="/employees" class="btn btn-outline-secondary px-4">Cancel</a>
+      <button type="submit" class="btn btn-primary px-4" [disabled]="saving() || readingPhoto()">
+        <i class="bi bi-check-lg me-1"></i>{{ saving() ? 'Saving...' : editingId() === null ? 'Add Employee' : 'Save Changes' }}
+      </button>
+    </div>
+  </form>
+}

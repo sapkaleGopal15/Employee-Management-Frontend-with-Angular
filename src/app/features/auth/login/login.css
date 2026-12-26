@@ -1,0 +1,10 @@
+:host{display:block}
+.login-wrapper{max-width:980px;background:#fff;border:1px solid #e2e8f0;border-radius:22px;overflow:hidden;box-shadow:0 18px 55px #0f172a0c}
+.brand-panel{background:linear-gradient(145deg,#0f172a,#1e3a8a);color:white;min-height:610px}
+.login-brand-icon{display:grid;place-items:center;width:56px;height:56px;background:#ffffff20;border-radius:15px;font-size:28px}
+.auth-icon{display:grid;place-items:center;width:55px;height:55px;background:#dbeafe;color:#1d4ed8;border-radius:14px;font-size:27px}
+.form-label{font-size:13px;font-weight:600;color:#334155}
+.form-control{min-height:46px}
+.org-input{text-transform:uppercase}
+.demo-box{border:1px dashed #cbd5e1;background:#f8fafc;border-radius:12px;color:#334155}
+@media(max-width:991.98px){.login-wrapper{max-width:540px}}

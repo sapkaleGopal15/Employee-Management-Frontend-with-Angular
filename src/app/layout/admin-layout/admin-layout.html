@@ -1,0 +1,122 @@
+<div
+    class="admin-layout"
+    [class.sidebar-collapsed]="sidebarCollapsed">
+
+
+    <!-- Sidebar Component -->
+
+    <app-sidebar
+        [collapsed]="sidebarCollapsed"
+        [mobileOpen]="mobileSidebarOpen"
+        (closeSidebar)="closeMobileSidebar()"
+        (logoutRequested)="openLogoutModal()">
+
+    </app-sidebar>
+
+
+    <!-- Mobile Sidebar Backdrop -->
+
+    @if (mobileSidebarOpen && isMobile) {
+
+        <div
+            class="sidebar-backdrop"
+            aria-hidden="true"
+            (click)="closeMobileSidebar()">
+
+        </div>
+
+    }
+
+
+    <!-- Main Application Wrapper -->
+
+    <div class="main-wrapper">
+
+
+        <!-- Navbar Component -->
+
+        <app-navbar
+            [pageTitle]="pageTitle"
+            (toggleSidebar)="toggleSidebar()"
+            (logoutRequested)="openLogoutModal()">
+
+        </app-navbar>
+
+
+        <!-- Main Page Content -->
+
+        <main class="main-content">
+
+
+            <!-- Breadcrumb -->
+
+            <nav
+                class="breadcrumb-navigation"
+                aria-label="Breadcrumb">
+
+                <ol class="breadcrumb mb-0">
+
+                    <li class="breadcrumb-item">
+
+                        <a routerLink="/dashboard">
+
+                            <i class="bi bi-house-door me-1"></i>
+
+                            Home
+
+                        </a>
+
+                    </li>
+
+
+                    <li
+                        class="breadcrumb-item active"
+                        aria-current="page">
+
+                        {{ breadcrumb }}
+
+                    </li>
+
+                </ol>
+
+            </nav>
+
+
+            <!-- Dynamic Child Component -->
+
+            <div class="page-content">
+
+                <router-outlet></router-outlet>
+
+            </div>
+
+        </main>
+
+
+        <!-- Footer Component -->
+
+        <app-footer></app-footer>
+
+    </div>
+
+
+    <!-- Hidden Bootstrap Modal Trigger -->
+
+    <button
+        #logoutModalTrigger
+        type="button"
+        class="d-none"
+        data-bs-toggle="modal"
+        data-bs-target="#logoutModal">
+
+    </button>
+
+
+    <!-- Logout Confirmation Modal -->
+
+    <app-logout-modal
+        (confirmed)="logout()">
+
+    </app-logout-modal>
+
+</div>

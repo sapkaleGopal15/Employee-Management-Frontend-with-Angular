@@ -1,0 +1,49 @@
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
+  <h1 class="h3 fw-bold mb-0">Employee Profile</h1>
+  <a routerLink="/employees" class="btn btn-outline-secondary"><i class="bi bi-arrow-left me-2"></i>Back to Employees</a>
+</div>
+<app-feedback></app-feedback>
+@if (employee(); as e) {
+  <section class="profile-header p-4 mb-4">
+    <div class="d-flex flex-wrap align-items-center gap-3">
+      <app-avatar [name]="e.firstName + ' ' + e.lastName" [image]="e.profileImage" [size]="88"></app-avatar>
+      <div class="flex-grow-1">
+        <h2 class="h3 fw-bold mb-1">{{ e.firstName }} {{ e.lastName }}</h2>
+        <p class="mb-2 text-white-50">{{ designation() }} · {{ e.employeeCode }}</p>
+        <app-status-badge [status]="e.status"></app-status-badge>
+      </div>
+      <a class="btn btn-light" [routerLink]="['/employees/edit', e.id]"><i class="bi bi-pencil me-2"></i>Edit Profile</a>
+    </div>
+  </section>
+  <div class="row g-4">
+    <div class="col-xl-6">
+      <section class="card p-4 h-100">
+        <h2 class="h5 fw-bold mb-4"><i class="bi bi-person me-2 text-primary"></i>Personal Information</h2>
+        <dl class="row g-3 mb-0">
+          <div class="col-sm-6"><dt>First name</dt><dd>{{ e.firstName }}</dd></div>
+          <div class="col-sm-6"><dt>Last name</dt><dd>{{ e.lastName }}</dd></div>
+          <div class="col-12"><dt>Email</dt><dd class="text-break">{{ e.email }}</dd></div>
+          <div class="col-sm-6"><dt>Phone</dt><dd>{{ e.phone || 'Not provided' }}</dd></div>
+          <div class="col-sm-6"><dt>Date of birth</dt><dd>{{ e.dateOfBirth ? (e.dateOfBirth | date:'dd MMM yyyy':'UTC') : 'Not provided' }}</dd></div>
+          <div class="col-sm-6"><dt>Gender</dt><dd>{{ e.gender || 'Not specified' }}</dd></div>
+          <div class="col-12"><dt>Address</dt><dd class="text-break">{{ e.address || 'Not provided' }}</dd></div>
+        </dl>
+      </section>
+    </div>
+    <div class="col-xl-6">
+      <section class="card p-4 h-100">
+        <h2 class="h5 fw-bold mb-4"><i class="bi bi-briefcase me-2 text-primary"></i>Employment Information</h2>
+        <dl class="row g-3 mb-0">
+          <div class="col-sm-6"><dt>Employee ID</dt><dd>{{ e.employeeCode }}</dd></div>
+          <div class="col-sm-6"><dt>Department</dt><dd>{{ department() }}</dd></div>
+          <div class="col-sm-6"><dt>Designation</dt><dd>{{ designation() }}</dd></div>
+          <div class="col-sm-6"><dt>Employment type</dt><dd>{{ e.employmentType === 'FullTime' ? 'Full-time' : e.employmentType === 'PartTime' ? 'Part-time' : e.employmentType }}</dd></div>
+          <div class="col-sm-6"><dt>Joining date</dt><dd>{{ e.joiningDate | date:'dd MMM yyyy':'UTC' }}</dd></div>
+          <div class="col-sm-6"><dt>Status</dt><dd><app-status-badge [status]="e.status"></app-status-badge></dd></div>
+        </dl>
+      </section>
+    </div>
+  </div>
+} @else {
+  <div class="card p-5 text-center"><h2 class="h5">Employee not found</h2><p class="text-secondary">The record may have been deleted.</p><a routerLink="/employees">Return to directory</a></div>
+}

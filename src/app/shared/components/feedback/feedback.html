@@ -1,0 +1,11 @@
+@if (feedback.notice(); as notice) {
+  <div class="alert alert-dismissible d-flex align-items-center gap-2"
+       [class.alert-success]="!notice.error" [class.alert-danger]="notice.error"
+       [attr.role]="notice.error ? 'alert' : 'status'">
+    <i class="bi" [class.bi-check-circle-fill]="!notice.error"
+       [class.bi-exclamation-circle-fill]="notice.error"></i>
+    <span>{{ notice.text }}</span>
+    <button type="button" class="btn-close" aria-label="Dismiss message"
+            (click)="feedback.clear()"></button>
+  </div>
+}

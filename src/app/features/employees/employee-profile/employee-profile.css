@@ -1,0 +1,5 @@
+:host{display:block}
+.profile-header{border-radius:16px;background:linear-gradient(120deg,#172554,#2563eb);color:white}
+.card{border:1px solid #e2e8f0;border-radius:14px}
+dt{font-size:12px;color:#64748b;font-weight:500;margin-bottom:5px}
+dd{font-size:14px;color:#0f172a;font-weight:600;margin:0}

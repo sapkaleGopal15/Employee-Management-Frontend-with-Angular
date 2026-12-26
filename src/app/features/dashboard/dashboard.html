@@ -1,0 +1,82 @@
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
+  <div><h1 class="h3 fw-bold mb-1">Dashboard</h1><p class="text-secondary mb-0">{{ user()?.organizationName ?? 'Your organization' }} · {{ user()?.organizationId ?? '' }}</p></div>
+  <a routerLink="/employees/add" class="btn btn-primary"><i class="bi bi-person-plus me-2"></i>Add Employee</a>
+</div>
+<app-feedback></app-feedback>
+<section class="welcome-banner p-4 mb-4 d-flex justify-content-between align-items-center">
+  <div><h2 class="h4 fw-bold mb-2">Welcome, {{ user()?.name ?? 'Administrator' }}!</h2>
+    <p class="mb-0">Manage employees and teams for {{ user()?.organizationName ?? 'your organization' }}.</p></div>
+  <i class="bi bi-person-workspace d-none d-md-block display-4 opacity-50"></i>
+</section>
+<div class="row g-3 mb-4">
+  <div class="col-6 col-xl-3"><div class="card metric h-100 p-3"><div class="metric-icon blue"><i class="bi bi-people-fill"></i></div><strong class="fs-3">{{ stats().total }}</strong><span class="text-secondary">Total employees</span></div></div>
+  <div class="col-6 col-xl-3"><div class="card metric h-100 p-3"><div class="metric-icon green"><i class="bi bi-person-check-fill"></i></div><strong class="fs-3">{{ stats().active }}</strong><span class="text-secondary">Active employees</span></div></div>
+  <div class="col-6 col-xl-3"><div class="card metric h-100 p-3"><div class="metric-icon gray"><i class="bi bi-person-dash-fill"></i></div><strong class="fs-3">{{ stats().inactive }}</strong><span class="text-secondary">Inactive employees</span></div></div>
+  <div class="col-6 col-xl-3"><div class="card metric h-100 p-3"><div class="metric-icon violet"><i class="bi bi-building-fill"></i></div><strong class="fs-3">{{ departments().length }}</strong><span class="text-secondary">Departments</span></div></div>
+  <div class="col-6 col-xl-3"><div class="card metric h-100 p-3"><div class="metric-icon amber"><i class="bi bi-calendar-event"></i></div><strong class="fs-3">{{ stats().onLeave }}</strong><span class="text-secondary">On Leave</span></div></div>
+  <div class="col-6 col-xl-3"><div class="card metric h-100 p-3"><div class="metric-icon blue"><i class="bi bi-briefcase-fill"></i></div><strong class="fs-3">{{ designations().length }}</strong><span class="text-secondary">Designations</span></div></div>
+</div>
+<div class="row g-4 mb-4">
+  <div class="col-xl-7">
+    <section class="card p-3 p-md-4 h-100">
+      <div class="d-flex justify-content-between align-items-center gap-2 mb-4"><h2 class="h5 fw-bold mb-0">Employees by Department</h2><a routerLink="/departments" class="small">View all</a></div>
+      @for (d of departmentCounts(); track d.id) {
+        <div class="mb-3">
+          <div class="d-flex justify-content-between gap-2 mb-2"><span>{{ d.name }}</span><strong>{{ d.count }}</strong></div>
+          <div class="chart-track" [attr.aria-label]="d.name + ': ' + d.count + ' employees'">
+            <div class="chart-bar" [style.width.%]="percentage(d.count, maxDepartmentCount())"></div>
+          </div>
+        </div>
+      } @empty { <p class="text-secondary">No departments to display.</p> }
+      <small class="text-secondary mt-auto">Includes all statuses. Bar lengths are relative to the largest department.</small>
+    </section>
+  </div>
+  <div class="col-xl-5">
+    <section class="card p-3 p-md-4 h-100">
+      <h2 class="h5 fw-bold mb-4">Employment Status</h2>
+      <div class="status-chart mb-4" aria-hidden="true">
+        @for (s of statusCounts(); track s.label) {
+          <div [style.width.%]="percentage(s.count, stats().total)" [style.background]="s.color"></div>
+        }
+      </div>
+      @for (s of statusCounts(); track s.label) {
+        <div class="d-flex justify-content-between align-items-center gap-2 py-3 border-bottom">
+          <span><span class="status-dot me-2" [style.background]="s.color"></span>{{ s.label }}</span>
+          <span><strong>{{ s.count }}</strong><small class="text-secondary ms-2">{{ percentage(s.count, stats().total) | number:'1.0-0' }}%</small></span>
+        </div>
+      }
+      @if (!stats().total) { <p class="text-secondary mt-3">No employee records yet.</p> }
+    </section>
+  </div>
+</div>
+<section class="card mb-4">
+  <div class="card-body d-flex justify-content-between align-items-center gap-3"><h2 class="h5 fw-bold mb-0">Recently Added Employees</h2><a routerLink="/employees" class="small">View directory</a></div>
+  <div class="table-responsive">
+    <table class="table table-hover align-middle mb-0">
+      <thead class="table-light"><tr><th>Employee</th><th>Department</th><th>Designation</th><th>Joining date</th><th>Status</th></tr></thead>
+      <tbody>
+        @for (e of recentlyAdded(); track e.id) {
+          <tr><td><div class="d-flex align-items-center gap-2"><app-avatar [name]="e.firstName + ' ' + e.lastName" [image]="e.profileImage" [size]="36"></app-avatar>
+            <div><a [routerLink]="['/employees/view', e.id]" class="fw-semibold text-dark">{{ e.firstName }} {{ e.lastName }}</a><div class="small text-secondary">{{ e.employeeCode }}</div></div></div></td>
+            <td>{{ departmentName(e.departmentId) }}</td><td>{{ designationName(e.designationId) }}</td>
+            <td>{{ e.joiningDate | date:'dd MMM yyyy':'UTC' }}</td><td><app-status-badge [status]="e.status"></app-status-badge></td></tr>
+        } @empty { <tr><td colspan="5" class="text-center p-4 text-secondary">No employees added.</td></tr> }
+      </tbody>
+    </table>
+  </div>
+  <div class="card-body small text-secondary border-top">New records use their creation date; original sample records use their IDs as a fallback.</div>
+</section>
+<section class="card p-3 p-md-4 mb-4">
+  <h2 class="h5 fw-bold mb-3">Recent Joiners</h2>
+  @for (e of recentJoiners(); track e.id) {
+    <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 py-2 border-bottom">
+      <a [routerLink]="['/employees/view', e.id]">{{ e.firstName }} {{ e.lastName }}</a>
+      <span class="text-secondary">{{ e.joiningDate | date:'dd MMM yyyy':'UTC' }}</span>
+    </div>
+  } @empty { <p class="text-secondary mb-0">No joining records available.</p> }
+</section>
+<section class="card p-3 p-md-4 d-flex flex-row flex-wrap justify-content-between align-items-center gap-3">
+  <div><h2 class="h6 fw-bold mb-1">{{ legacyWorkspace() ? 'Sample data' : 'Workspace data' }}</h2><p class="text-secondary mb-0">{{ legacyWorkspace() ? 'Restore the original fictional records for another demonstration.' : 'Clear all records in this organization. Other organizations will not be affected.' }}</p></div>
+  <button class="btn btn-outline-danger" type="button" (click)="resetSampleData()"><i class="bi bi-arrow-counterclockwise me-2"></i>{{ legacyWorkspace() ? 'Reset Sample Data' : 'Clear Workspace Records' }}</button>
+</section>
+<app-confirm-dialog></app-confirm-dialog>

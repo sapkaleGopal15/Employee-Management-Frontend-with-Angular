@@ -1,0 +1,70 @@
+<div class="container py-4 py-lg-5">
+  <div class="login-wrapper mx-auto">
+    <div class="row g-0">
+      <div class="col-lg-5 d-none d-lg-flex brand-panel p-4 p-xl-5">
+        <div class="d-flex flex-column justify-content-between h-100">
+          <div>
+            <span class="login-brand-icon mb-4"><i class="bi bi-buildings-fill"></i></span>
+            <h2 class="fs-2 fw-bold mb-3">Your organization, your workspace.</h2>
+            <p class="text-white-50">Manage employee records, departments and designations with your registered organization account.</p>
+          </div>
+          <div class="d-flex flex-column gap-3">
+            <div><i class="bi bi-diagram-3 me-3"></i>Organization-specific records</div>
+            <div><i class="bi bi-people me-3"></i>Employee management</div>
+            <div><i class="bi bi-bar-chart me-3"></i>Workforce dashboard</div>
+          </div>
+          <small class="text-white-50">Frontend demonstration</small>
+        </div>
+      </div>
+      <div class="col-lg-7 p-4 p-md-5 login-panel">
+        <span class="auth-icon mb-3"><i class="bi bi-person-lock"></i></span>
+        <h1 class="h3 fw-bold mb-2">Organization Login</h1>
+        <p class="text-secondary mb-4">Enter your organization ID and password.</p>
+        @if (errorMessage()) { <div class="alert alert-danger" role="alert">{{ errorMessage() }}</div> }
+        <form [formGroup]="loginForm" (ngSubmit)="onSubmit()" novalidate>
+          <div class="mb-3">
+            <label for="org-id" class="form-label">Organization ID *</label>
+            <div class="input-group">
+              <span class="input-group-text bg-light"><i class="bi bi-building"></i></span>
+              <input id="org-id" class="form-control org-input" placeholder="ORG001" autocomplete="username"
+                formControlName="organizationId" [class.is-invalid]="organizationId.invalid && organizationId.touched" (input)="clearError()">
+            </div>
+            @if (organizationId.touched && organizationId.invalid) {
+              <div class="small text-danger mt-1">{{ organizationId.hasError('required') ? 'Organization ID is required.' : 'Enter a valid organization ID, e.g. ORG001.' }}</div>
+            }
+          </div>
+          <div class="mb-3">
+            <label for="password" class="form-label">Password *</label>
+            <div class="input-group">
+              <span class="input-group-text bg-light"><i class="bi bi-lock"></i></span>
+              <input id="password" class="form-control" [type]="showPassword() ? 'text' : 'password'" autocomplete="current-password"
+                formControlName="password" [class.is-invalid]="password.invalid && password.touched" (input)="clearError()">
+              <button type="button" class="btn btn-outline-secondary" [attr.aria-label]="showPassword()?'Hide password':'Show password'" (click)="togglePassword()">
+                <i class="bi" [class.bi-eye]="!showPassword()" [class.bi-eye-slash]="showPassword()"></i>
+              </button>
+            </div>
+            @if (password.touched && password.invalid) { <div class="small text-danger mt-1">{{ password.hasError('required') ? 'Password is required.' : 'Use 8 to 128 characters.' }}</div> }
+          </div>
+          <div class="form-check mb-4">
+            <input type="checkbox" class="form-check-input" id="remember" formControlName="rememberMe">
+            <label class="form-check-label" for="remember">Remember me</label>
+          </div>
+          <button class="btn btn-primary w-100 py-3" type="submit" [disabled]="isSubmitting()">
+            @if (isSubmitting()) { <span class="spinner-border spinner-border-sm me-2"></span>Signing in... }
+            @else { Sign In <i class="bi bi-arrow-right ms-2"></i> }
+          </button>
+        </form>
+        <div class="demo-box mt-4 p-3">
+          <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-2">
+            <strong class="small">Existing demo workspace</strong>
+            <button type="button" class="btn btn-sm btn-outline-primary" (click)="fillDemoCredentials()">Auto Fill</button>
+          </div>
+          <div class="d-flex justify-content-between gap-2 small"><span>Organization ID</span><strong>ORG001</strong></div>
+          <div class="d-flex justify-content-between gap-2 small"><span>Password</span><strong>Admin@123</strong></div>
+          <small class="d-block text-secondary mt-2">Your original project records are copied to this workspace.</small>
+        </div>
+        <p class="text-center text-secondary mt-4 mb-0">New organization? <a routerLink="/register" class="fw-semibold">Register now</a></p>
+      </div>
+    </div>
+  </div>
+</div>

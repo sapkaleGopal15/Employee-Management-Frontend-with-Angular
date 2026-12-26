@@ -1,0 +1,19 @@
+<header class="public-navbar">
+  <nav class="navbar navbar-expand-lg container py-3" aria-label="Public navigation">
+    <a routerLink="/" class="brand d-flex align-items-center gap-2" (click)="close()">
+      <span class="brand-icon"><i class="bi bi-buildings-fill"></i></span>
+      <span><strong>EMS</strong><small>Employee Management System</small></span>
+    </a>
+    <button type="button" class="navbar-toggler border-0 shadow-none"
+      (click)="mobileOpen.set(!mobileOpen())" [attr.aria-expanded]="mobileOpen()" aria-controls="public-menu" aria-label="Toggle navigation">
+      <i class="bi fs-2" [class.bi-list]="!mobileOpen()" [class.bi-x-lg]="mobileOpen()"></i>
+    </button>
+    <div id="public-menu" class="collapse navbar-collapse" [class.show]="mobileOpen()">
+      <div class="navbar-nav ms-auto align-items-lg-center gap-2 gap-lg-3 pt-3 pt-lg-0">
+        <a class="nav-link" routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{exact:true}" (click)="close()">Home</a>
+        <a class="nav-link" routerLink="/login" routerLinkActive="active" (click)="close()">Organization Login</a>
+        <a class="btn btn-primary px-3" routerLink="/register" (click)="close()"><i class="bi bi-plus-lg me-2"></i>Register Organization</a>
+      </div>
+    </div>
+  </nav>
+</header>
